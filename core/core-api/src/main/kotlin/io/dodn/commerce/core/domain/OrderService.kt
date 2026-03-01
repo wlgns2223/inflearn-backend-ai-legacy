@@ -19,7 +19,12 @@ class OrderService(
     private val orderRepository: OrderRepository,
     private val orderItemRepository: OrderItemRepository,
     private val productRepository: ProductRepository,
+    private val orderFinder: OrderFinder,
 ) {
+    fun countByProductIds(productIds: List<Long>): Map<Long, Long> {
+        return orderFinder.countByProductIds(productIds)
+    }
+
     @Transactional
     fun create(user: User, newOrder: NewOrder): String {
         val orderProductIds = newOrder.items.map { it.productId }.toSet()

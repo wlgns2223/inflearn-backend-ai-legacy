@@ -14,7 +14,12 @@ import java.time.LocalDateTime
 @Service
 class FavoriteService(
     private val favoriteRepository: FavoriteRepository,
+    private val favoriteFinder: FavoriteFinder,
 ) {
+    fun countByProductIds(productIds: List<Long>): Map<Long, Long> {
+        return favoriteFinder.countByProductIds(productIds)
+    }
+
     fun findFavorites(user: User, offsetLimit: OffsetLimit): Page<Favorite> {
         val cutoff = LocalDateTime.now().minusDays(30)
         val result = favoriteRepository.findByUserIdAndStatusAndUpdatedAtAfter(

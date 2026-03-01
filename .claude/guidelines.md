@@ -59,6 +59,8 @@
 - Controller가 Service 를 직접 조합하지 않는다
 - Service 조합을 위한 `Assembler` 클래스를 구성한다
 - Presentation Layer(Controller) 는 Web,APP UI 요구사항에 따라 요청을 처리해야하는 경우가 많으므로 비교적 중요한 영역이라고 보지 않는다
+- Assembler는 Service 만을 참조 가능하고, Logic Layer의 컴포넌트나 JPA Repository를 참조할 수 없다.
+- Assembler는 Presentation Layer에 존재한다.
 
 ### Assembler 클래스 구현 규칙
 - Assembler 는 요구사항 중 UI를 위한 처리나, 비즈니스 로직이 아닌 부분을 해소하기 위해 사용한다
@@ -161,3 +163,10 @@
 
 ### DB 조회 성능을 위한 기본 지침
 - 반복문 안에서 DB를 조회하는 구현보다는 가급적 반복문 밖에서 일괄 조회 후 사용하는 식으로 구현한다.
+
+### 상수 Enum 규칙
+- 요구 사항 중 고정 된 값인 상수(날짜, 문자, 숫자 등)은 Enum 으로 구성한다.
+- 파일 추가 시 가까운 패키지에 추가한다.
+
+### Projection 클래스 추가 규칙
+- 별도 파일로 분리한다.

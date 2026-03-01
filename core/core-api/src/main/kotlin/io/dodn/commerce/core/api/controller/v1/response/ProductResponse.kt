@@ -1,6 +1,6 @@
 package io.dodn.commerce.core.api.controller.v1.response
 
-import io.dodn.commerce.core.domain.Product
+import io.dodn.commerce.core.domain.ProductWithStats
 import java.math.BigDecimal
 
 data class ProductResponse(
@@ -11,18 +11,22 @@ data class ProductResponse(
     val costPrice: BigDecimal,
     val salesPrice: BigDecimal,
     val discountedPrice: BigDecimal,
+    val favoriteCount: Long,
+    val orderCount: Long,
 ) {
     companion object {
-        fun of(products: List<Product>): List<ProductResponse> {
+        fun of(products: List<ProductWithStats>): List<ProductResponse> {
             return products.map {
                 ProductResponse(
-                    name = it.name,
-                    thumbnailUrl = it.thumbnailUrl,
-                    description = it.description,
-                    shortDescription = it.shortDescription,
-                    costPrice = it.price.costPrice,
-                    salesPrice = it.price.salesPrice,
-                    discountedPrice = it.price.discountedPrice,
+                    name = it.product.name,
+                    thumbnailUrl = it.product.thumbnailUrl,
+                    description = it.product.description,
+                    shortDescription = it.product.shortDescription,
+                    costPrice = it.product.price.costPrice,
+                    salesPrice = it.product.price.salesPrice,
+                    discountedPrice = it.product.price.discountedPrice,
+                    favoriteCount = it.favoriteCount,
+                    orderCount = it.orderCount,
                 )
             }
         }
