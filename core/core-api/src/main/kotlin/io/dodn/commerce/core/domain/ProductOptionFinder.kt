@@ -10,6 +10,22 @@ class ProductOptionFinder(
     fun findOptions(productId: Long): List<ProductOption> {
         return productOptionRepository.findByProductId(productId)
             .filter { it.isActive() }
-            .map { ProductOption(it.id, it.name, it.value, it.additionalPrice) }
+            .map {
+                ProductOption(
+                    id = it.id,
+                    productId = it.productId,
+                    name = it.name,
+                    value = it.value,
+                    thumbnailUrl = it.thumbnailUrl,
+                    description = it.description,
+                    price = Price(
+                        costPrice = it.costPrice,
+                        salesPrice = it.salesPrice,
+                        discountedPrice = it.discountedPrice,
+                    ),
+                    stockQuantity = it.stockQuantity,
+                    sortOrder = it.sortOrder,
+                )
+            }
     }
 }

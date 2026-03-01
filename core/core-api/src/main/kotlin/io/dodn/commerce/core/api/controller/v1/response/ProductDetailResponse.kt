@@ -39,6 +39,18 @@ data class ProductDetailResponse(
         rateCount = rateSummary.count,
         sections = sections.map { ProductSectionResponse(it.type, it.content) },
         coupons = coupons.map { CouponResponse.of(it) },
-        options = options.map { ProductOptionResponse(it.name, it.value, it.additionalPrice) },
+        options = options.map {
+                ProductOptionResponse(
+                    name = it.name,
+                    value = it.value,
+                    thumbnailUrl = it.thumbnailUrl,
+                    description = it.description,
+                    costPrice = it.price.costPrice,
+                    salesPrice = it.price.salesPrice,
+                    discountedPrice = it.price.discountedPrice,
+                    stockQuantity = it.stockQuantity,
+                    sortOrder = it.sortOrder,
+                )
+            },
     )
 }
